@@ -27,9 +27,20 @@
   }
 </script>
 
+<svelte:window onkeydown={(e) => { if (e.key === 'Escape' && container) onClose(); }} />
+
 {#if container}
-  <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
-    <div class="glass-card w-full max-w-5xl rounded-3xl border border-slate-800 shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md"
+    onclick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+    role="presentation"
+  >
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-container-name"
+      class="glass-card w-full max-w-5xl rounded-3xl border border-slate-800 shadow-2xl flex flex-col max-h-[90vh] overflow-hidden"
+    >
       <!-- Modal Header -->
       <div class="flex items-center justify-between p-6 border-b border-slate-800">
         <div class="flex items-center gap-3">
@@ -38,7 +49,7 @@
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <h2 class="text-xl font-bold text-white tracking-tight">
+              <h2 id="modal-container-name" class="text-xl font-bold text-white tracking-tight">
                 {container.names?.[0]?.replace(/^\//, '') || container.id.substring(0, 12)}
               </h2>
               <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase tracking-wider
@@ -52,15 +63,18 @@
 
         <button
           onclick={onClose}
-          class="p-2 rounded-xl bg-slate-800/80 text-slate-400 hover:text-white hover:bg-slate-700 transition-all border border-slate-700/50"
+          aria-label="Close container details"
+          class="p-2 rounded-xl bg-slate-800/80 text-slate-400 hover:text-white hover:bg-slate-700 transition-all border border-slate-700/50 min-h-[36px] min-w-[36px] flex items-center justify-center"
         >
           <X class="w-5 h-5" />
         </button>
       </div>
 
       <!-- Modal Nav Tabs -->
-      <div class="flex border-b border-slate-800 bg-slate-900/60 px-6 gap-2">
+      <div class="flex border-b border-slate-800 bg-slate-900/60 px-6 gap-2" role="tablist" aria-label="Container details views">
         <button
+          role="tab"
+          aria-selected={activeModalTab === 'overview'}
           onclick={() => activeModalTab = 'overview'}
           class="flex items-center gap-2 py-3 px-4 font-medium text-sm border-b-2 transition-all
             {activeModalTab === 'overview' ? 'border-sky-500 text-sky-400 font-semibold' : 'border-transparent text-slate-400 hover:text-slate-200'}"
@@ -70,6 +84,8 @@
         </button>
 
         <button
+          role="tab"
+          aria-selected={activeModalTab === 'stats'}
           onclick={() => activeModalTab = 'stats'}
           class="flex items-center gap-2 py-3 px-4 font-medium text-sm border-b-2 transition-all
             {activeModalTab === 'stats' ? 'border-sky-500 text-sky-400 font-semibold' : 'border-transparent text-slate-400 hover:text-slate-200'}"
@@ -79,6 +95,8 @@
         </button>
 
         <button
+          role="tab"
+          aria-selected={activeModalTab === 'logs'}
           onclick={() => activeModalTab = 'logs'}
           class="flex items-center gap-2 py-3 px-4 font-medium text-sm border-b-2 transition-all
             {activeModalTab === 'logs' ? 'border-sky-500 text-sky-400 font-semibold' : 'border-transparent text-slate-400 hover:text-slate-200'}"
@@ -88,6 +106,8 @@
         </button>
 
         <button
+          role="tab"
+          aria-selected={activeModalTab === 'inspect'}
           onclick={() => activeModalTab = 'inspect'}
           class="flex items-center gap-2 py-3 px-4 font-medium text-sm border-b-2 transition-all
             {activeModalTab === 'inspect' ? 'border-sky-500 text-sky-400 font-semibold' : 'border-transparent text-slate-400 hover:text-slate-200'}"

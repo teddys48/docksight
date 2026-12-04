@@ -6,7 +6,6 @@
 
   export let systemStats = null;
   export let history = [];
-  export let loading = false;
   export let onNavigateToContainers = () => {};
 
   $: chartLabels = history.map(h => {
@@ -91,7 +90,7 @@
         </div>
         <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
           <div
-            class="h-full bg-gradient-to-r from-indigo-500 to-purple-600 transition-all duration-500"
+            class="h-full bg-gradient-to-r from-indigo-500 to-sky-500 transition-all duration-500"
             style="width: {Math.min(systemStats?.host_disk?.used_percent || 0, 100)}%;"
           ></div>
         </div>
@@ -149,6 +148,7 @@
       </div>
       <button
         onclick={onNavigateToContainers}
+        aria-label="View all containers"
         class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-sky-400 transition-all border border-slate-700/60"
       >
         <span>View All Containers</span>

@@ -100,6 +100,8 @@
       <!-- Dangling Filter Toggle -->
       <button
         onclick={() => { filterDangling = !filterDangling; currentPage = 1; }}
+        aria-pressed={filterDangling}
+        aria-label="Filter dangling images only"
         class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all
           {filterDangling ? 'bg-amber-500/20 border-amber-500/40 text-amber-300' : 'bg-slate-900/80 border-slate-800 text-slate-400 hover:text-white'}"
       >
@@ -110,6 +112,7 @@
       <!-- Quick Sort Selector -->
       <select
         bind:value={sortField}
+        aria-label="Sort images by field"
         onchange={() => { sortDirection = (sortField === 'tag' || sortField === 'id') ? 'asc' : 'desc'; currentPage = 1; }}
         class="bg-slate-900/80 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-300 focus:outline-none focus:border-indigo-500"
       >
@@ -124,7 +127,8 @@
       <button
         onclick={() => sortDirection = sortDirection === 'asc' ? 'desc' : 'asc'}
         title="Toggle sort direction"
-        class="p-2 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-300 hover:text-white transition-colors"
+        aria-label={`Toggle sort direction, currently ${sortDirection === 'asc' ? 'ascending' : 'descending'}`}
+        class="p-2 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-300 hover:text-white transition-colors min-h-[36px] min-w-[36px] flex items-center justify-center"
       >
         {#if sortDirection === 'asc'}
           <ArrowUp class="w-4 h-4 text-indigo-400" />
@@ -140,6 +144,7 @@
           type="text"
           bind:value={searchQuery}
           oninput={() => currentPage = 1}
+          aria-label="Search images or tags"
           placeholder="Search images or tags..."
           class="w-full bg-slate-900/80 border border-slate-800 rounded-xl pl-9 pr-4 py-2 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-all"
         />
@@ -164,10 +169,15 @@
             <tr class="border-b border-slate-800/80 bg-slate-900/60 text-slate-400 uppercase tracking-wider font-semibold select-none">
               <!-- Tag Header -->
               <th
-                onclick={() => toggleSort('tag')}
-                class="py-4 px-5 cursor-pointer hover:text-white transition-colors group"
+                scope="col"
+                aria-sort={sortField === 'tag' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
+                class="py-4 px-5 select-none"
               >
-                <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick={() => toggleSort('tag')}
+                  class="flex items-center gap-1.5 cursor-pointer text-slate-400 hover:text-white transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded px-1 -mx-1"
+                >
                   <span>Repository & Tag</span>
                   {#if sortField === 'tag'}
                     {#if sortDirection === 'asc'}
@@ -178,15 +188,20 @@
                   {:else}
                     <ArrowUpDown class="w-3 h-3 text-slate-600 group-hover:text-slate-400 shrink-0 opacity-40" />
                   {/if}
-                </div>
+                </button>
               </th>
 
               <!-- ID Header -->
               <th
-                onclick={() => toggleSort('id')}
-                class="py-4 px-4 cursor-pointer hover:text-white transition-colors group"
+                scope="col"
+                aria-sort={sortField === 'id' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
+                class="py-4 px-4 select-none"
               >
-                <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick={() => toggleSort('id')}
+                  class="flex items-center gap-1.5 cursor-pointer text-slate-400 hover:text-white transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded px-1 -mx-1"
+                >
                   <span>Image ID</span>
                   {#if sortField === 'id'}
                     {#if sortDirection === 'asc'}
@@ -197,15 +212,20 @@
                   {:else}
                     <ArrowUpDown class="w-3 h-3 text-slate-600 group-hover:text-slate-400 shrink-0 opacity-40" />
                   {/if}
-                </div>
+                </button>
               </th>
 
               <!-- Size Header -->
               <th
-                onclick={() => toggleSort('size')}
-                class="py-4 px-4 cursor-pointer hover:text-white transition-colors group"
+                scope="col"
+                aria-sort={sortField === 'size' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
+                class="py-4 px-4 select-none"
               >
-                <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick={() => toggleSort('size')}
+                  class="flex items-center gap-1.5 cursor-pointer text-slate-400 hover:text-white transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded px-1 -mx-1"
+                >
                   <span>Size</span>
                   {#if sortField === 'size'}
                     {#if sortDirection === 'asc'}
@@ -216,15 +236,20 @@
                   {:else}
                     <ArrowUpDown class="w-3 h-3 text-slate-600 group-hover:text-slate-400 shrink-0 opacity-40" />
                   {/if}
-                </div>
+                </button>
               </th>
 
               <!-- Created Header -->
               <th
-                onclick={() => toggleSort('created')}
-                class="py-4 px-4 cursor-pointer hover:text-white transition-colors group"
+                scope="col"
+                aria-sort={sortField === 'created' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
+                class="py-4 px-4 select-none"
               >
-                <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick={() => toggleSort('created')}
+                  class="flex items-center gap-1.5 cursor-pointer text-slate-400 hover:text-white transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded px-1 -mx-1"
+                >
                   <span>Created Date</span>
                   {#if sortField === 'created'}
                     {#if sortDirection === 'asc'}
@@ -235,15 +260,20 @@
                   {:else}
                     <ArrowUpDown class="w-3 h-3 text-slate-600 group-hover:text-slate-400 shrink-0 opacity-40" />
                   {/if}
-                </div>
+                </button>
               </th>
 
               <!-- Status Header -->
               <th
-                onclick={() => toggleSort('status')}
-                class="py-4 px-5 text-right cursor-pointer hover:text-white transition-colors group"
+                scope="col"
+                aria-sort={sortField === 'status' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
+                class="py-4 px-5 text-right select-none"
               >
-                <div class="flex items-center justify-end gap-1.5">
+                <button
+                  type="button"
+                  onclick={() => toggleSort('status')}
+                  class="flex items-center justify-end gap-1.5 cursor-pointer text-slate-400 hover:text-white transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded px-1 -mx-1 ml-auto"
+                >
                   <span>Status</span>
                   {#if sortField === 'status'}
                     {#if sortDirection === 'asc'}
@@ -254,7 +284,7 @@
                   {:else}
                     <ArrowUpDown class="w-3 h-3 text-slate-600 group-hover:text-slate-400 shrink-0 opacity-40" />
                   {/if}
-                </div>
+                </button>
               </th>
             </tr>
           </thead>
@@ -313,9 +343,11 @@
       <!-- Pagination Bar -->
       <div class="flex flex-wrap items-center justify-between p-4 border-t border-slate-800 bg-slate-900/40 text-xs text-slate-400 gap-4">
         <div class="flex items-center gap-2">
-          <span>Images per page:</span>
+          <label for="images-page-size" class="text-slate-400">Images per page:</label>
           <select
+            id="images-page-size"
             bind:value={pageSize}
+            aria-label="Images per page"
             onchange={() => currentPage = 1}
             class="bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-slate-200 text-xs focus:outline-none"
           >
@@ -333,7 +365,8 @@
           <button
             disabled={currentPage === 1}
             onclick={() => currentPage--}
-            class="p-1.5 rounded-lg bg-slate-800 border border-slate-700/60 text-slate-300 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+            aria-label="Previous page"
+            class="p-2 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg bg-slate-800 border border-slate-700/60 text-slate-300 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all"
           >
             <ChevronLeft class="w-4 h-4" />
           </button>
@@ -341,7 +374,8 @@
           <button
             disabled={currentPage >= totalPages}
             onclick={() => currentPage++}
-            class="p-1.5 rounded-lg bg-slate-800 border border-slate-700/60 text-slate-300 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+            aria-label="Next page"
+            class="p-2 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg bg-slate-800 border border-slate-700/60 text-slate-300 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all"
           >
             <ChevronRight class="w-4 h-4" />
           </button>

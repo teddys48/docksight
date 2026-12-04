@@ -3,7 +3,7 @@
   import { AlertCircle, CheckCircle2, Info, X } from 'lucide-svelte';
 </script>
 
-<div class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none">
+<div class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none" role="status" aria-live="polite">
   {#each $toasts as toast (toast.id)}
     <div
       class="pointer-events-auto flex items-center justify-between p-4 rounded-xl shadow-xl border backdrop-blur-md transition-all duration-300 transform translate-y-0
@@ -23,7 +23,8 @@
       </div>
       <button
         onclick={() => toasts.update(all => all.filter(t => t.id !== toast.id))}
-        class="text-slate-400 hover:text-white p-1 rounded-lg transition-colors"
+        aria-label="Dismiss notification"
+        class="text-slate-400 hover:text-white p-1 rounded-lg transition-colors min-h-[32px] min-w-[32px] flex items-center justify-center"
       >
         <X class="w-4 h-4" />
       </button>

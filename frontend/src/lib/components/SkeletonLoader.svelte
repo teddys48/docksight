@@ -4,7 +4,7 @@
 </script>
 
 {#if type === 'card'}
-  <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 animate-pulse">
+  <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 animate-pulse" role="status" aria-busy="true" aria-label="Loading cards...">
     {#each Array(rows) as _}
       <div class="p-6 rounded-2xl bg-slate-800/40 border border-slate-700/40 space-y-4">
         <div class="flex justify-between items-center">
@@ -17,7 +17,7 @@
     {/each}
   </div>
 {:else if type === 'table'}
-  <div class="w-full bg-slate-800/40 rounded-2xl border border-slate-700/40 p-4 space-y-4 animate-pulse">
+  <div class="w-full bg-slate-800/40 rounded-2xl border border-slate-700/40 p-4 space-y-4 animate-pulse" role="status" aria-busy="true" aria-label="Loading table data...">
     <div class="h-10 w-full bg-slate-700/60 rounded-xl"></div>
     {#each Array(rows) as _}
       <div class="h-14 w-full bg-slate-700/30 rounded-xl flex items-center px-4 gap-4">
@@ -29,7 +29,7 @@
     {/each}
   </div>
 {:else if type === 'chart'}
-  <div class="h-64 w-full bg-slate-800/40 rounded-2xl border border-slate-700/40 p-6 animate-pulse flex flex-col justify-between">
+  <div class="h-64 w-full bg-slate-800/40 rounded-2xl border border-slate-700/40 p-6 animate-pulse flex flex-col justify-between" role="status" aria-busy="true" aria-label="Loading chart...">
     <div class="flex justify-between">
       <div class="h-5 w-32 bg-slate-700/60 rounded"></div>
       <div class="h-5 w-20 bg-slate-700/60 rounded"></div>

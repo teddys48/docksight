@@ -82,6 +82,7 @@
 
     <button
       onclick={loadContainers}
+      aria-label="Refresh containers list"
       class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300 hover:text-white hover:border-slate-700 transition-all"
     >
       <RefreshCw class="w-4 h-4 text-sky-400" />
@@ -108,6 +109,7 @@
         <input
           type="text"
           bind:value={searchQuery}
+          aria-label="Filter container list by name, ID, or image"
           placeholder="Filter containers..."
           class="w-full bg-slate-950/80 border border-slate-800 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-500 transition-all"
         />
@@ -118,6 +120,7 @@
         <!-- Option: All Containers Grouped Mode -->
         <button
           onclick={() => selectContainer(null)}
+          aria-pressed={activeContainerId === null}
           class="w-full text-left p-3 rounded-xl border transition-all flex items-center justify-between group
             {activeContainerId === null ? 'sidebar-btn-active' : 'sidebar-btn-inactive'}"
         >
@@ -147,6 +150,7 @@
           {#each filteredContainers as c (c.id)}
             <button
               onclick={() => selectContainer(c.id)}
+              aria-pressed={activeContainerId === c.id}
               class="w-full text-left p-2.5 rounded-xl border transition-all flex items-center justify-between group
                 {activeContainerId === c.id ? 'sidebar-btn-active' : 'sidebar-btn-inactive'}"
             >
@@ -227,6 +231,8 @@
                 <div class="p-4 bg-slate-900/60 border-b border-slate-800/80 flex items-center justify-between gap-4">
                   <button
                     onclick={() => toggleAccordion(c.id)}
+                    aria-expanded={expandedAccordions[c.id] ? 'true' : 'false'}
+                    aria-label={`Toggle logs for container ${c.names?.[0]?.replace(/^\//, '') || c.id.substring(0, 12)}`}
                     class="flex items-center gap-3 text-left font-mono font-bold text-sm text-slate-100 hover:text-sky-400 transition-colors"
                   >
                     {#if expandedAccordions[c.id]}
@@ -258,7 +264,8 @@
                     <button
                       onclick={() => selectContainer(c.id)}
                       title="Focus Drill-Down Log Stream"
-                      class="p-2 rounded-xl bg-slate-800 hover:bg-sky-950/50 text-slate-300 hover:text-sky-400 border border-slate-700/60 transition-all flex items-center gap-1.5 text-xs font-semibold"
+                      aria-label={`Focus log stream for container ${c.names?.[0]?.replace(/^\//, '') || c.id.substring(0, 12)}`}
+                      class="p-2 rounded-xl bg-slate-800 hover:bg-sky-950/50 text-slate-300 hover:text-sky-400 border border-slate-700/60 transition-all flex items-center gap-1.5 text-xs font-semibold min-h-[36px]"
                     >
                       <Maximize2 class="w-3.5 h-3.5 text-sky-400" />
                       <span class="hidden sm:inline">Focus Stream</span>

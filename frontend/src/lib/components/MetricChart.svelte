@@ -155,6 +155,6 @@
     </span>
   </div>
   <div class="relative w-full flex-1">
-    <canvas bind:this={canvasEl}></canvas>
+    <canvas bind:this={canvasEl} aria-label={title}>{title} metric history chart</canvas>
   </div>
 </div>

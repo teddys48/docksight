@@ -114,6 +114,7 @@
 
       <button
         onclick={togglePause}
+        aria-label={isPaused ? "Resume log stream" : "Pause log stream"}
         class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border transition-all font-medium text-xs
           {isPaused ? 'terminal-btn-amber' : 'terminal-btn-inactive'}"
       >
@@ -128,6 +129,7 @@
 
       <button
         onclick={clearLogs}
+        aria-label="Clear log output"
         class="terminal-btn-inactive hover:terminal-btn-rose flex items-center gap-1.5 px-3 py-1.5 rounded-lg border transition-all font-medium text-xs"
       >
         <Trash2 class="w-3.5 h-3.5" />
@@ -136,6 +138,8 @@
 
       <button
         onclick={() => { autoScroll = !autoScroll; if (autoScroll) scrollToBottom(); }}
+        aria-label="Toggle auto-scroll"
+        aria-pressed={autoScroll}
         class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border transition-all font-medium text-xs
           {autoScroll ? 'terminal-btn-sky' : 'terminal-btn-inactive'}"
       >
@@ -145,6 +149,8 @@
 
       <button
         onclick={() => { showTimestamps = !showTimestamps; applyFilterChange(); }}
+        aria-label="Toggle log timestamps"
+        aria-pressed={showTimestamps}
         class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border transition-all font-medium text-xs
           {showTimestamps ? 'terminal-btn-indigo' : 'terminal-btn-inactive'}"
       >
@@ -156,15 +162,19 @@
     <!-- Right Controls: Filter & Search -->
     <div class="flex items-center gap-2">
       <!-- stdout / stderr toggle -->
-      <div class="terminal-badge flex items-center p-0.5 rounded-lg border font-mono">
+      <div class="terminal-badge flex items-center p-0.5 rounded-lg border font-mono" role="group" aria-label="Output channel filter">
         <button
           onclick={() => { showStdout = !showStdout; applyFilterChange(); }}
+          aria-label="Toggle STDOUT output"
+          aria-pressed={showStdout}
           class="px-2 py-1 rounded-md text-[11px] font-semibold transition-all {showStdout ? 'terminal-btn-emerald' : 'text-slate-500'}"
         >
           STDOUT
         </button>
         <button
           onclick={() => { showStderr = !showStderr; applyFilterChange(); }}
+          aria-label="Toggle STDERR output"
+          aria-pressed={showStderr}
           class="px-2 py-1 rounded-md text-[11px] font-semibold transition-all {showStderr ? 'terminal-btn-rose' : 'text-slate-500'}"
         >
           STDERR
@@ -174,6 +184,7 @@
       <!-- Tail selector -->
       <select
         bind:value={tailLines}
+        aria-label="Number of tail lines"
         onchange={applyFilterChange}
         class="terminal-input border rounded-lg px-2 py-1.5 font-mono text-xs focus:outline-none"
       >
@@ -189,6 +200,7 @@
         <input
           type="text"
           bind:value={searchQuery}
+          aria-label="Filter log output lines"
           placeholder="Filter log output..."
           class="terminal-input border rounded-lg pl-8 pr-3 py-1 text-xs focus:outline-none w-44"
         />
@@ -199,6 +211,9 @@
   <!-- Log View Container -->
   <div
     bind:this={logContainerEl}
+    role="log"
+    aria-live="polite"
+    aria-label="Container live log output"
     class="terminal-body flex-1 p-4 font-mono text-xs overflow-y-auto space-y-1 select-text leading-relaxed"
   >
     {#if filteredLogs.length === 0}

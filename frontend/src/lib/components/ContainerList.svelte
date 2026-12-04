@@ -117,21 +117,24 @@
     <!-- Filters & Search & Sort -->
     <div class="flex flex-wrap items-center gap-3">
       <!-- Status Filter Tabs -->
-      <div class="flex bg-slate-900/80 p-1 rounded-xl border border-slate-800">
+      <div class="flex bg-slate-900/80 p-1 rounded-xl border border-slate-800" role="group" aria-label="Filter containers by state">
         <button
           onclick={() => { statusFilter = 'all'; currentPage = 1; }}
+          aria-pressed={statusFilter === 'all'}
           class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all {statusFilter === 'all' ? 'bg-sky-500 text-white shadow-md' : 'text-slate-400 hover:text-white'}"
         >
           All ({containers.length})
         </button>
         <button
           onclick={() => { statusFilter = 'running'; currentPage = 1; }}
+          aria-pressed={statusFilter === 'running'}
           class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all {statusFilter === 'running' ? 'bg-emerald-500 text-white shadow-md' : 'text-slate-400 hover:text-white'}"
         >
           Running ({containers.filter(c => c.state === 'running').length})
         </button>
         <button
           onclick={() => { statusFilter = 'stopped'; currentPage = 1; }}
+          aria-pressed={statusFilter === 'stopped'}
           class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all {statusFilter === 'stopped' ? 'bg-rose-500 text-white shadow-md' : 'text-slate-400 hover:text-white'}"
         >
           Stopped ({containers.filter(c => c.state !== 'running').length})
@@ -141,6 +144,7 @@
       <!-- Quick Sort Selector -->
       <select
         bind:value={sortField}
+        aria-label="Sort containers by field"
         onchange={() => { sortDirection = (sortField === 'name' || sortField === 'status') ? 'asc' : 'desc'; currentPage = 1; }}
         class="bg-slate-900/80 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-300 focus:outline-none focus:border-sky-500"
       >
@@ -156,7 +160,8 @@
       <button
         onclick={() => sortDirection = sortDirection === 'asc' ? 'desc' : 'asc'}
         title="Toggle sort direction"
-        class="p-2 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-300 hover:text-white transition-colors"
+        aria-label={`Toggle sort direction, currently ${sortDirection === 'asc' ? 'ascending' : 'descending'}`}
+        class="p-2 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-300 hover:text-white transition-colors min-h-[36px] min-w-[36px] flex items-center justify-center"
       >
         {#if sortDirection === 'asc'}
           <ArrowUp class="w-4 h-4 text-sky-400" />
@@ -172,6 +177,7 @@
           type="text"
           bind:value={searchQuery}
           oninput={() => currentPage = 1}
+          aria-label="Search containers by name, ID, or image"
           placeholder="Search containers..."
           class="w-full bg-slate-900/80 border border-slate-800 rounded-xl pl-9 pr-4 py-2 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-500 transition-all"
         />
@@ -196,10 +202,15 @@
             <tr class="border-b border-slate-800/80 bg-slate-900/60 text-slate-400 uppercase tracking-wider font-semibold select-none">
               <!-- Name Header -->
               <th
-                onclick={() => toggleSort('name')}
-                class="py-4 px-5 cursor-pointer hover:text-white transition-colors group"
+                scope="col"
+                aria-sort={sortField === 'name' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
+                class="py-4 px-5 select-none"
               >
-                <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick={() => toggleSort('name')}
+                  class="flex items-center gap-1.5 cursor-pointer text-slate-400 hover:text-white transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 rounded px-1 -mx-1"
+                >
                   <span>Name & Image</span>
                   {#if sortField === 'name'}
                     {#if sortDirection === 'asc'}
@@ -210,15 +221,20 @@
                   {:else}
                     <ArrowUpDown class="w-3 h-3 text-slate-600 group-hover:text-slate-400 shrink-0 opacity-40" />
                   {/if}
-                </div>
+                </button>
               </th>
 
               <!-- Status Header -->
               <th
-                onclick={() => toggleSort('status')}
-                class="py-4 px-4 cursor-pointer hover:text-white transition-colors group"
+                scope="col"
+                aria-sort={sortField === 'status' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
+                class="py-4 px-4 select-none"
               >
-                <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick={() => toggleSort('status')}
+                  class="flex items-center gap-1.5 cursor-pointer text-slate-400 hover:text-white transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 rounded px-1 -mx-1"
+                >
                   <span>Status</span>
                   {#if sortField === 'status'}
                     {#if sortDirection === 'asc'}
@@ -229,15 +245,20 @@
                   {:else}
                     <ArrowUpDown class="w-3 h-3 text-slate-600 group-hover:text-slate-400 shrink-0 opacity-40" />
                   {/if}
-                </div>
+                </button>
               </th>
 
               <!-- CPU Header -->
               <th
-                onclick={() => toggleSort('cpu')}
-                class="py-4 px-4 cursor-pointer hover:text-white transition-colors group"
+                scope="col"
+                aria-sort={sortField === 'cpu' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
+                class="py-4 px-4 select-none"
               >
-                <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick={() => toggleSort('cpu')}
+                  class="flex items-center gap-1.5 cursor-pointer text-slate-400 hover:text-white transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 rounded px-1 -mx-1"
+                >
                   <span>CPU %</span>
                   {#if sortField === 'cpu'}
                     {#if sortDirection === 'asc'}
@@ -248,15 +269,20 @@
                   {:else}
                     <ArrowUpDown class="w-3 h-3 text-slate-600 group-hover:text-slate-400 shrink-0 opacity-40" />
                   {/if}
-                </div>
+                </button>
               </th>
 
               <!-- RAM Header -->
               <th
-                onclick={() => toggleSort('ram')}
-                class="py-4 px-4 cursor-pointer hover:text-white transition-colors group"
+                scope="col"
+                aria-sort={sortField === 'ram' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
+                class="py-4 px-4 select-none"
               >
-                <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick={() => toggleSort('ram')}
+                  class="flex items-center gap-1.5 cursor-pointer text-slate-400 hover:text-white transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 rounded px-1 -mx-1"
+                >
                   <span>RAM Usage</span>
                   {#if sortField === 'ram'}
                     {#if sortDirection === 'asc'}
@@ -267,15 +293,20 @@
                   {:else}
                     <ArrowUpDown class="w-3 h-3 text-slate-600 group-hover:text-slate-400 shrink-0 opacity-40" />
                   {/if}
-                </div>
+                </button>
               </th>
 
               <!-- Network Header -->
               <th
-                onclick={() => toggleSort('network')}
-                class="py-4 px-4 cursor-pointer hover:text-white transition-colors group"
+                scope="col"
+                aria-sort={sortField === 'network' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
+                class="py-4 px-4 select-none"
               >
-                <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick={() => toggleSort('network')}
+                  class="flex items-center gap-1.5 cursor-pointer text-slate-400 hover:text-white transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 rounded px-1 -mx-1"
+                >
                   <span>Network I/O</span>
                   {#if sortField === 'network'}
                     {#if sortDirection === 'asc'}
@@ -286,15 +317,20 @@
                   {:else}
                     <ArrowUpDown class="w-3 h-3 text-slate-600 group-hover:text-slate-400 shrink-0 opacity-40" />
                   {/if}
-                </div>
+                </button>
               </th>
 
               <!-- Uptime Header -->
               <th
-                onclick={() => toggleSort('uptime')}
-                class="py-4 px-4 cursor-pointer hover:text-white transition-colors group"
+                scope="col"
+                aria-sort={sortField === 'uptime' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
+                class="py-4 px-4 select-none"
               >
-                <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick={() => toggleSort('uptime')}
+                  class="flex items-center gap-1.5 cursor-pointer text-slate-400 hover:text-white transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 rounded px-1 -mx-1"
+                >
                   <span>Uptime</span>
                   {#if sortField === 'uptime'}
                     {#if sortDirection === 'asc'}
@@ -305,7 +341,7 @@
                   {:else}
                     <ArrowUpDown class="w-3 h-3 text-slate-600 group-hover:text-slate-400 shrink-0 opacity-40" />
                   {/if}
-                </div>
+                </button>
               </th>
 
               <th class="py-4 px-5 text-right">Actions</th>
@@ -379,7 +415,8 @@
                         disabled={actionLoading[c.id]}
                         onclick={() => handleAction(c.id, 'stop')}
                         title="Stop Container"
-                        class="p-2 rounded-xl bg-slate-800 hover:bg-amber-950/40 text-slate-300 hover:text-amber-400 border border-slate-700/60 transition-all disabled:opacity-50"
+                        aria-label={`Stop container ${c.names?.[0]?.replace(/^\//, '') || c.id.substring(0, 12)}`}
+                        class="p-2 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-xl bg-slate-800 hover:bg-amber-950/40 text-slate-300 hover:text-amber-400 border border-slate-700/60 transition-all disabled:opacity-50"
                       >
                         <Square class="w-3.5 h-3.5 fill-current" />
                       </button>
@@ -387,7 +424,8 @@
                         disabled={actionLoading[c.id]}
                         onclick={() => handleAction(c.id, 'restart')}
                         title="Restart Container"
-                        class="p-2 rounded-xl bg-slate-800 hover:bg-sky-950/40 text-slate-300 hover:text-sky-400 border border-slate-700/60 transition-all disabled:opacity-50"
+                        aria-label={`Restart container ${c.names?.[0]?.replace(/^\//, '') || c.id.substring(0, 12)}`}
+                        class="p-2 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-xl bg-slate-800 hover:bg-sky-950/40 text-slate-300 hover:text-sky-400 border border-slate-700/60 transition-all disabled:opacity-50"
                       >
                         <RotateCw class="w-3.5 h-3.5" />
                       </button>
@@ -396,7 +434,8 @@
                         disabled={actionLoading[c.id]}
                         onclick={() => handleAction(c.id, 'start')}
                         title="Start Container"
-                        class="p-2 rounded-xl bg-slate-800 hover:bg-emerald-950/40 text-slate-300 hover:text-emerald-400 border border-slate-700/60 transition-all disabled:opacity-50"
+                        aria-label={`Start container ${c.names?.[0]?.replace(/^\//, '') || c.id.substring(0, 12)}`}
+                        class="p-2 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-xl bg-slate-800 hover:bg-emerald-950/40 text-slate-300 hover:text-emerald-400 border border-slate-700/60 transition-all disabled:opacity-50"
                       >
                         <Play class="w-3.5 h-3.5 fill-current" />
                       </button>
@@ -406,7 +445,8 @@
                       disabled={actionLoading[c.id]}
                       onclick={() => navigateToLogs(c.id)}
                       title="Drill-down Logs"
-                      class="p-2 rounded-xl bg-slate-800 hover:bg-sky-950/40 text-slate-300 hover:text-sky-400 border border-slate-700/60 transition-all"
+                      aria-label={`View logs for container ${c.names?.[0]?.replace(/^\//, '') || c.id.substring(0, 12)}`}
+                      class="p-2 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-xl bg-slate-800 hover:bg-sky-950/40 text-slate-300 hover:text-sky-400 border border-slate-700/60 transition-all"
                     >
                       <Terminal class="w-3.5 h-3.5 text-sky-400" />
                     </button>
@@ -415,7 +455,8 @@
                       disabled={actionLoading[c.id]}
                       onclick={() => openDetail(c)}
                       title="Container Details & JSON"
-                      class="p-2 rounded-xl bg-slate-800 hover:bg-indigo-950/40 text-slate-300 hover:text-indigo-400 border border-slate-700/60 transition-all"
+                      aria-label={`View details and inspect JSON for container ${c.names?.[0]?.replace(/^\//, '') || c.id.substring(0, 12)}`}
+                      class="p-2 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-xl bg-slate-800 hover:bg-indigo-950/40 text-slate-300 hover:text-indigo-400 border border-slate-700/60 transition-all"
                     >
                       <Box class="w-3.5 h-3.5 text-indigo-400" />
                     </button>
@@ -424,7 +465,8 @@
                       disabled={actionLoading[c.id]}
                       onclick={() => handleAction(c.id, 'remove', true)}
                       title="Remove Container"
-                      class="p-2 rounded-xl bg-slate-800 hover:bg-rose-950/40 text-slate-300 hover:text-rose-400 border border-slate-700/60 transition-all disabled:opacity-50"
+                      aria-label={`Remove container ${c.names?.[0]?.replace(/^\//, '') || c.id.substring(0, 12)}`}
+                      class="p-2 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-xl bg-slate-800 hover:bg-rose-950/40 text-slate-300 hover:text-rose-400 border border-slate-700/60 transition-all disabled:opacity-50"
                     >
                       <Trash2 class="w-3.5 h-3.5" />
                     </button>
@@ -439,9 +481,11 @@
       <!-- Pagination Controls Bar -->
       <div class="flex flex-wrap items-center justify-between p-4 border-t border-slate-800 bg-slate-900/40 text-xs text-slate-400 gap-4">
         <div class="flex items-center gap-2">
-          <span>Containers per page:</span>
+          <label for="containers-page-size" class="text-slate-400">Containers per page:</label>
           <select
+            id="containers-page-size"
             bind:value={pageSize}
+            aria-label="Containers per page"
             onchange={() => currentPage = 1}
             class="bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-slate-200 text-xs focus:outline-none"
           >
@@ -459,7 +503,8 @@
           <button
             disabled={currentPage === 1}
             onclick={() => currentPage--}
-            class="p-1.5 rounded-lg bg-slate-800 border border-slate-700/60 text-slate-300 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+            aria-label="Previous page"
+            class="p-2 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg bg-slate-800 border border-slate-700/60 text-slate-300 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all"
           >
             <ChevronLeft class="w-4 h-4" />
           </button>
@@ -467,7 +512,8 @@
           <button
             disabled={currentPage >= totalPages}
             onclick={() => currentPage++}
-            class="p-1.5 rounded-lg bg-slate-800 border border-slate-700/60 text-slate-300 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+            aria-label="Next page"
+            class="p-2 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg bg-slate-800 border border-slate-700/60 text-slate-300 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all"
           >
             <ChevronRight class="w-4 h-4" />
           </button>

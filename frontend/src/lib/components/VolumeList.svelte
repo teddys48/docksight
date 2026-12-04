@@ -64,6 +64,7 @@
           type="text"
           bind:value={searchQuery}
           oninput={() => currentPage = 1}
+          aria-label="Search volume by name, mount point, or driver"
           placeholder="Search volume name..."
           class="w-full bg-slate-900/80 border border-slate-800 rounded-xl pl-9 pr-4 py-2 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-purple-500 transition-all"
         />
@@ -123,9 +124,11 @@
       <!-- Pagination Bar -->
       <div class="flex flex-wrap items-center justify-between p-4 border-t border-slate-800 bg-slate-900/40 text-xs text-slate-400 gap-4">
         <div class="flex items-center gap-2">
-          <span>Rows per page:</span>
+          <label for="volumes-page-size" class="text-slate-400">Rows per page:</label>
           <select
+            id="volumes-page-size"
             bind:value={pageSize}
+            aria-label="Rows per page"
             onchange={() => currentPage = 1}
             class="bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-slate-200 text-xs focus:outline-none"
           >
@@ -143,7 +146,8 @@
           <button
             disabled={currentPage === 1}
             onclick={() => currentPage--}
-            class="p-1.5 rounded-lg bg-slate-800 border border-slate-700/60 text-slate-300 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+            aria-label="Previous page"
+            class="p-2 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg bg-slate-800 border border-slate-700/60 text-slate-300 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all"
           >
             <ChevronLeft class="w-4 h-4" />
           </button>
@@ -151,7 +155,8 @@
           <button
             disabled={currentPage >= totalPages}
             onclick={() => currentPage++}
-            class="p-1.5 rounded-lg bg-slate-800 border border-slate-700/60 text-slate-300 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+            aria-label="Next page"
+            class="p-2 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg bg-slate-800 border border-slate-700/60 text-slate-300 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all"
           >
             <ChevronRight class="w-4 h-4" />
           </button>
